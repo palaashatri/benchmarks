@@ -63,7 +63,7 @@ app with the Maven build, checks identity on `/runtime`, runs the correctness ga
 load mix with open-loop HdrHistogram load. The mix is 95% traversals and 5% graph reads.
 
 No measurement-valid result exists. Validity needs the controlled-hardware run described in
-`IMPLEMENTATION_STATUS.md`.
+`docs/IMPLEMENTATION_STATUS.md`.
 
 ## Limits
 
