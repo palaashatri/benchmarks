@@ -2,12 +2,12 @@
 
 An OpenJDK HotSpot production-workload and regression suite for JDK 8–25: 13 production-shaped workloads plus a Java 8-bytecode compatibility workload, driven by a Java 17+ controller (`tools/benchctl`) that discovers JDKs, probes collectors/capabilities, plans valid combinations, runs experiments and refuses invalid comparisons. The controller and every workload run the same way on Linux, Windows and macOS.
 
-Detailed per-workload state: [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md). Measurement method and validity gates: [`METHODOLOGY.md`](METHODOLOGY.md). Each workload's `IMPLEMENTATION_NOTES.md` explains its design and limits.
+Detailed per-workload state: [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md). Measurement method and validity gates: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md). Each workload's `IMPLEMENTATION_NOTES.md` explains its design and limits.
 
 ## Current state (2026-10-25)
 
 - `benchmarks/catalog.json` is the source of truth for each workload's tier and JDK range. Every workload, `00`–`13`, is Tier 2 (measurement-ready in code). `06`, `07` and `08` run through the engine's `framed-tcp`, `startup` and `jobs` load shapes, outside the shared request-rate matrix.
-- `02`, `10` and `11` are Tier 2 with process-tree telemetry: the gateway and every child JVM it starts are sampled, logged and captured. Each child writes its own native memory summary and flight recording as it exits, and each reported child must be observed (see `IMPLEMENTATION_STATUS.md`).
+- `02`, `10` and `11` are Tier 2 with process-tree telemetry: the gateway and every child JVM it starts are sampled, logged and captured. Each child writes its own native memory summary and flight recording as it exits, and each reported child must be observed (see `docs/IMPLEMENTATION_STATUS.md`).
 - There are **no** measurement-valid published results. Do not add any until a run on controlled hardware passes every validity gate.
 
 ## Scope boundary
@@ -78,13 +78,13 @@ On Windows use `mvnw.cmd` and `benchctl.cmd` in place of `./mvnw` and `./benchct
 - Pin every dependency and tool version. Never commit build outputs, downloaded jars, logs, PIDs, JFRs or results.
 - A command called `test` must run tests. Every module's `mvnw test` is the authoritative check.
 - Launchers (`benchctl`, `mvnw`) must keep their executable bit in git (`git update-index --chmod=+x`). CI also calls them through `sh`, so a checkout without the bit still runs.
-- Don't add `CLAUDE.md`/`STATUS.md`-style files; the hygiene check rejects them. Status belongs in `IMPLEMENTATION_STATUS.md` and `catalog.json`.
+- Don't add `CLAUDE.md`/`STATUS.md`-style files; the hygiene check rejects them. Status belongs in `docs/IMPLEMENTATION_STATUS.md` and `catalog.json`.
 
 ## Git workflow and done
 
 - Branch from `main`, open a PR; never push to `main`.
 - Before pushing: controller unit tests, `./benchctl hygiene`, every `./benchctl validate` run, and `mvnw test` for every module you touched.
-- If a change alters a workload's real capability, update its tier in `catalog.json`, its `IMPLEMENTATION_NOTES.md` and `IMPLEMENTATION_STATUS.md` in the same PR. Keep PR plans and checklists in the PR description, not in this file.
+- If a change alters a workload's real capability, update its tier in `catalog.json`, its `IMPLEMENTATION_NOTES.md` and `docs/IMPLEMENTATION_STATUS.md` in the same PR. Keep PR plans and checklists in the PR description, not in this file.
 
 ## Independent benchmark tooling and low-memory efficiency
 
